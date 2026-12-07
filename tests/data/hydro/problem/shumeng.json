@@ -1,0 +1,31 @@
+{
+  "url": "https://oj.shumeng.tech/p/CSP202609E",
+  "parser": "HydroProblemParser",
+  "result": {
+    "name": "#CSP202609E. 奇",
+    "group": "Shumeng OJ",
+    "url": "https://oj.shumeng.tech/p/CSP202609E",
+    "interactive": false,
+    "memoryLimit": 512,
+    "timeLimit": 8000,
+    "tests": [
+      {
+        "input": "5 3 4 5\n01101\n1 2 2 2 1\n3 1 580377\n3 2 900057\n3 5 49869\n3 4 868795\n1\n1\n3\n4\n5\n",
+        "output": "3\n4\n3\n2\n5\n3\n"
+      }
+    ],
+    "testType": "single",
+    "input": {
+      "type": "stdin"
+    },
+    "output": {
+      "type": "stdout"
+    },
+    "languages": {
+      "java": {
+        "mainClass": "Main",
+        "taskClass": "CSP202609E"
+      }
+    }
+  }
+}

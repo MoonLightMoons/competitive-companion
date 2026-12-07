@@ -11,6 +11,7 @@ export class HydroProblemParser extends Parser {
     'oj.33dai.cn': '33OJ',
     'bs.daimayuan.top': 'Daimayuan Online Judge',
     'yundouxueyuan.com': 'Yun Dou Xue Yuan',
+    'oj.shumeng.tech': 'Shumeng OJ',
   };
 
   public getMatchPatterns(): string[] {
@@ -41,6 +42,18 @@ export class HydroProblemParser extends Parser {
 
     for (let i = 0; i < blocks.length - 1; i += 2) {
       task.addTest(blocks[i].textContent, blocks[i + 1].textContent);
+    }
+
+    if (blocks.length === 0) {
+      for (const input of elem.querySelectorAll('pre > code[class^="language-input"]')) {
+        const sampleNumber = /^language-input(\d+)$/.exec(input.className)?.[1];
+        if (sampleNumber !== undefined) {
+          const output = elem.querySelector(`pre > code.language-output${sampleNumber}`);
+          if (output !== null) {
+            task.addTest(input.textContent, output.textContent);
+          }
+        }
+      }
     }
 
     const timeLimitStr = elem.querySelector('.icon-stopwatch').textContent;
